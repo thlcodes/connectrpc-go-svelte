@@ -1,0 +1,22 @@
+version: v2
+plugins:
+  - local: ["go", "tool", "protoc-gen-go"]
+    out: api/pb
+    opt: paths=source_relative
+  - local: ["go", "tool", "protoc-gen-connect-go"]
+    out: api/pb
+    opt:
+      - paths=source_relative
+      - simple
+  - local: ["./app/node_modules/.bin/protoc-gen-es"]
+    out: app/src/lib/pb
+    include_imports: true
+    opt: target=js+dts
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: connectrpc-go-svelte/api/pb
+  disable:
+    - file_option: go_package
+      module: buf.build/bufbuild/protovalidate
